@@ -1,8 +1,8 @@
 /* Cores e estilos da DevElas: tudo num lugar só */
 
 :root {
-  --cor-principal: #a657e7;
-  --cor-destaque: #9d2599;
+  --cor-principal: #70b676;
+  --cor-destaque: #1885949f;
 }
 
 .bg-develas, .badge-develas { background-color: var(--cor-principal); }
