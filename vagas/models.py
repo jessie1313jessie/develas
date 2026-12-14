@@ -6,6 +6,12 @@ from django.db import models
 
  
 
+from vagas.regras import validar_tamanho_da_foto 
+
+ 
+
+ 
+
 class Area(models.Model): 
 
     """Uma área de atuação, como Back-end, Dados ou UX.""" 
@@ -168,6 +174,18 @@ class Mentora(models.Model):
 
     disponivel = models.BooleanField("disponível para mentorar", default=True) 
 
+    publicada = models.BooleanField("publicada no site", default=False) 
+
+    foto = models.ImageField( 
+
+        upload_to="mentoras/", 
+
+        blank=True, 
+
+        validators=[validar_tamanho_da_foto], 
+
+    ) 
+
  
 
     class Meta: 
@@ -179,6 +197,20 @@ class Mentora(models.Model):
     def __str__(self): 
 
         return self.nome 
+
+ 
+
+    def iniciais(self): 
+
+        """Devolve as iniciais do nome, como "BN" para Beatriz Nogueira.""" 
+
+        partes = self.nome.split() 
+
+        if len(partes) == 1: 
+
+            return partes[0][0].upper() 
+
+        return (partes[0][0] + partes[-1][0]).upper() 
 
  
 

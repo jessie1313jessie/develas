@@ -122,3 +122,11 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Fotos enviadas pelo site (aula 15) 
+
+ 
+
+MEDIA_URL = "media/" 
+
+MEDIA_ROOT = BASE_DIR / "media"
