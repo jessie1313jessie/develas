@@ -132,3 +132,10 @@ LOGIN_URL = "entrar"
 LOGIN_REDIRECT_URL = "minha_area" 
 
 LOGOUT_REDIRECT_URL = "home"
+
+# Avisos do site (aula 16): o "error" do Django vira o "danger" do Bootstrap
+
+from django.contrib.messages import constants as messages
+
+MESSAGE_TAGS = {messages.ERROR: "danger"}
+
